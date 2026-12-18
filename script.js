@@ -40,13 +40,23 @@ function showEvidence(el, data, emptyMessage) {
   images.forEach(item => {
     const figure = document.createElement('figure');
     const link = document.createElement('a');
-    link.href = item.src; link.target = '_blank'; link.rel = 'noopener';
+    link.href = item.href || item.src; link.target = '_blank'; link.rel = 'noopener';
     const img = document.createElement('img');
-    img.src = item.src; img.alt = item.caption || 'Portfolio evidence'; img.loading = 'lazy';
+    img.src = item.src; img.alt = [item.title, item.caption].filter(Boolean).join(' — ') || 'Portfolio evidence'; img.loading = 'lazy';
     img.addEventListener('error', () => { img.remove(); link.textContent = 'Image unavailable — please check file path'; });
     const caption = document.createElement('figcaption');
-    caption.textContent = item.caption || '';
-    link.append(img); figure.append(link,caption); el.append(figure);
+    if (item.title) {
+      const title = document.createElement('strong'); title.className = 'evidence-title'; title.textContent = item.title; caption.append(title);
+    }
+    const description = document.createElement('span'); description.textContent = item.caption || ''; caption.append(description);
+    if (item.crop) {
+      const crop = document.createElement('div'); crop.className = 'certificate-crop';
+      const canvas = document.createElement('div'); canvas.className = 'certificate-canvas'; canvas.append(img); crop.append(canvas); link.append(crop);
+      const fit = () => { canvas.style.transform = 'scale(' + crop.clientWidth / 1100 + ')'; };
+      if ('ResizeObserver' in window) new ResizeObserver(fit).observe(crop);
+      requestAnimationFrame(fit);
+    } else link.append(img);
+    figure.append(link,caption); el.append(figure);
   });
   function addDocument(src, label) {
     const a = document.createElement('a');
@@ -102,6 +112,19 @@ document.querySelectorAll('.experience-evidence').forEach(el => {
 document.querySelectorAll('.award-evidence').forEach(el => {
   showEvidence(el, cfg.awards?.[el.dataset.award] || {}, '');
 });
+const eventGrid = document.getElementById('club-event-grid');
+for (const event of cfg.experience?.club?.events || []) {
+  const card = document.createElement('article'); card.className = 'club-event';
+  const date = document.createElement('p'); date.className = 'event-date'; date.textContent = event.date;
+  const title = document.createElement('h5'); title.textContent = event.title;
+  const gallery = document.createElement('div'); gallery.className = 'club-event-photos'; gallery.style.setProperty('--photo-count', event.images.length);
+  for (const photo of event.images) {
+    const link = document.createElement('a'); link.href = photo.src; link.target = '_blank'; link.rel = 'noopener';
+    const img = document.createElement('img'); img.src = photo.src; img.alt = photo.alt; img.loading = 'lazy'; link.append(img); gallery.append(link);
+  }
+  const caption = document.createElement('p'); caption.className = 'event-caption'; caption.textContent = event.caption;
+  card.append(date,title,gallery,caption); eventGrid?.append(card);
+}
 const contacts = document.getElementById('contact-links');
 const c = cfg.contact || {};
 for (const [key, label] of [['email','Email'],['linkedin','LinkedIn'],['cv','View CV (PDF)']]) {

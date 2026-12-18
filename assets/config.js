@@ -126,18 +126,87 @@ window.PORTFOLIO_ASSETS = {
       "images": [
         {
           "src": "assets/images/club-semester-budget.webp",
-          "caption": "Semester B 2024 budget plan — consolidated operational funds, internal event budgets, income and expenditure."
+          "title": "Semester Budget Plan",
+          "caption": "Consolidated operational fund sources; inflow vs. outflow"
         },
         {
           "src": "assets/images/club-reimbursement.webp",
-          "caption": "Semester A 2025 reimbursement plan — estimated versus actual expenditure, funding sources and reimbursement progress."
+          "title": "Semester Reimbursement Plan",
+          "caption": "Estimated versus actual expenditure, funding sources and reimbursement progress"
         },
         {
           "src": "assets/images/club-event-budget.webp",
-          "caption": "Event-level budget: From Chaos to Crown (8 May 2025) — procurement, budget allocation and expenditure monitoring. Team member names withheld."
+          "title": "Event-level budget plan",
+          "caption": "Procurement, budget allocation and expenditure monitoring"
         }
       ],
-      "documents": []
+      "documents": [],
+      "events": [
+        {
+          "title": "Petals of Love",
+          "date": "JANUARY 2024",
+          "caption": "A handmade flower fundraising initiative that culminated in the delivery of 50 gifts worth up to VND 20 million to paediatric patients at K Hospital on 29 January 2024.",
+          "images": [
+            {
+              "src": "assets/images/club-petals-team.webp",
+              "alt": "IEC members preparing handcrafted items for the Petals of Love fundraiser"
+            },
+            {
+              "src": "assets/images/club-petals-gifts.webp",
+              "alt": "Gift bags and handmade flowers prepared for K Hospital"
+            }
+          ]
+        },
+        {
+          "title": "Unicorn Start-up 101",
+          "date": "MAY 2024",
+          "caption": "An entrepreneurial bootcamp featuring three speakers and two judges, connecting participants with practical insights and essential start-up skills.",
+          "images": [
+            {
+              "src": "assets/images/club-unicorn-discussion.webp",
+              "alt": "Speaker and audience discussion at Unicorn Start-up 101"
+            },
+            {
+              "src": "assets/images/club-unicorn-team.webp",
+              "alt": "IEC organising committee and participants at Unicorn Start-up 101"
+            }
+          ]
+        },
+        {
+          "title": "InnoLab | IEC × Karuna",
+          "date": "11–12 SEPTEMBER 2024",
+          "caption": "An interactive entrepreneurial showcase with Karuna exploring circular-economy practices, sustainable honey-based products and Double Diamond design thinking through exhibits and hands-on workshops.",
+          "images": [
+            {
+              "src": "assets/images/club-karuna-team.webp",
+              "alt": "IEC and Karuna team at the InnoLab product showcase"
+            },
+            {
+              "src": "assets/images/club-karuna-problems.webp",
+              "alt": "InnoLab interactive display exploring sustainability challenges"
+            },
+            {
+              "src": "assets/images/club-karuna-display.webp",
+              "alt": "InnoLab exhibit explaining sustainable beekeeping practices"
+            }
+          ]
+        },
+        {
+          "title": "The Wishful Light",
+          "date": "DECEMBER 2024 – APRIL 2025",
+          "caption": "Festive merchandise sales and donations funded the club’s April 2025 visit to Sao Mai Centre, including gifts and creative activities with children.",
+          "images": [
+            {
+              "src": "assets/images/club-wishful-team.webp",
+              "alt": "IEC volunteers during the visit to Sao Mai Centre"
+            },
+            {
+              "src": "assets/images/club-wishful-activity.webp",
+              "alt": "Volunteers supporting a hands-on craft activity at Sao Mai Centre"
+            }
+          ]
+        }
+      ]
     },
     "internship": {
       "images": [],
@@ -146,16 +215,50 @@ window.PORTFOLIO_ASSETS = {
   },
   "awards": {
     "student-club": {
-      "images": [],
-      "documents": []
+      "images": [
+        {
+          "src": "assets/images/certificate-student-club.png",
+          "href": "assets/certificates/rmit-student-club-recognition.pdf",
+          "caption": "Individual certificate of recognition for outstanding contribution to the RMIT Student Club Program, 2024–2025."
+        }
+      ],
+      "documents": [
+        {
+          "src": "assets/certificates/rmit-student-club-recognition.pdf",
+          "label": "View certificate (PDF)"
+        }
+      ]
     },
     "outstanding-member": {
-      "images": [],
-      "documents": []
+      "images": [
+        {
+          "src": "assets/images/certificate-member.png",
+          "href": "assets/images/certificate-member.png",
+          "caption": "Certificate of Achievement for exceptional dedication and contributions as a Finance & Logistics member, Semester 3, 2023."
+        }
+      ],
+      "documents": [
+        {
+          "src": "assets/images/certificate-member.png",
+          "label": "View certificate (image)"
+        }
+      ]
     },
     "phoenix": {
-      "images": [],
-      "documents": []
+      "images": [
+        {
+          "src": "assets/images/phoenix-certificate-photo.jpg",
+          "href": "phoenix-certificate.html",
+          "crop": true,
+          "caption": "Collective recognition awarded to RMIT Hanoi Innovation & Entrepreneurship Club for outstanding contribution to the RMIT Vietnam community, 2023–2024."
+        }
+      ],
+      "documents": [
+        {
+          "src": "phoenix-certificate.html",
+          "label": "View certificate"
+        }
+      ]
     }
   }
 };

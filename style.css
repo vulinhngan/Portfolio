@@ -209,3 +209,39 @@ body{font-family:"DM Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI"
 .internship-learning p{margin:6px 0 0;max-width:900px}
 @media(max-width:900px){.hero{min-height:600px;padding-block:64px}.hero-grid{grid-template-columns:minmax(0,560px) minmax(0,1fr)}.experience-evidence[data-experience="club"] figure a{height:105px}}
 @media(max-width:680px){.hero{min-height:0;padding-block:60px 72px;background-position:center,60% center}.hero-grid{grid-template-columns:1fr}.hero-copy{max-width:100%}.experience-evidence[data-experience="club"]{grid-template-columns:1fr;gap:10px}.experience-evidence[data-experience="club"] figure a{height:auto;max-height:190px}.experience-evidence[data-experience="club"] img{height:auto;max-height:190px}.event-links{gap:6px}.event-links a{flex:1 1 40%;justify-content:space-between}}
+
+/* Event galleries and certificate evidence */
+.evidence-title{display:block;color:var(--ink);font-weight:700;font-size:14px;margin-bottom:4px}
+.club-events{border-top:1px solid var(--line);padding-top:18px;margin-top:8px}
+.event-credit{font-size:12px;color:var(--muted);margin:6px 0 14px}
+.club-event-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.club-event{background:var(--white);border:1px solid var(--line);padding:15px;min-width:0}
+.club-event .event-date{font-size:10px;letter-spacing:1px;color:var(--teal);font-weight:700;margin:0 0 5px}
+.club-event h5{font:400 23px/1.22 Georgia,serif;margin:0 0 12px;color:var(--ink)}
+.club-event-photos{display:grid;grid-template-columns:repeat(var(--photo-count),minmax(0,1fr));gap:6px}
+.club-event-photos a{display:block;background:#e9ebe5;overflow:hidden}
+.club-event-photos img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .2s ease}
+.club-event-photos a:hover img{transform:scale(1.04)}
+.club-event-photos a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.event-caption{font-size:13px;line-height:1.55;margin:12px 0 0;color:var(--muted)}
+.event-references{margin-top:18px;padding-top:12px}
+.event-references summary{font-size:13px;font-weight:700;color:var(--teal);cursor:pointer}
+.awards article{display:flex;flex-direction:column}
+.award-evidence{margin-top:15px}
+.award-evidence figure>a{display:grid;place-items:center;background:#f7f6f1;border:1px solid var(--line);height:260px;padding:10px}
+.award-evidence figure>a>img{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;border:0}
+.award-evidence figcaption{font-size:13px;line-height:1.5;margin:10px 0 0;color:var(--muted)}
+.award-evidence .evidence-link{font-size:13px;align-self:start}
+.certificate-crop{aspect-ratio:1100/1556;position:relative;overflow:hidden;width:100%;background:#fff}
+.award-evidence .certificate-crop{max-width:164px}
+.certificate-canvas{position:absolute;top:0;left:0;width:1100px;height:1556px;transform-origin:top left;overflow:hidden}
+.certificate-canvas img,.award-evidence .certificate-canvas img{position:absolute;top:0;left:0;width:1536px;height:2048px;max-width:none;max-height:none;border:0;transform-origin:top left;transform:matrix3d(0.863133598,-0.065101409,0,-0.000000504913,0.027858785,0.802279124,0,-0.000046053088,0,0,1,0,-242.486778405,-79.844962895,0,1)}
+/* Long evidence galleries must not inflate the unflipped experience card. */
+.experience .flip-inner{display:block;height:auto}
+.experience .flip-face{position:relative}
+.experience:not(.is-flipped) .flip-back,.experience.is-flipped .flip-front{position:absolute;inset:0;overflow:hidden}
+.experience .flip-front{min-height:300px}
+@media(max-width:680px){.club-event-grid{grid-template-columns:1fr}.club-event{padding:12px}.club-event h5{font-size:21px}.awards article{min-height:0}.award-evidence figure>a{height:280px}.experience .flip-front{min-height:0}}
+@media print{.experience:not(.is-flipped) .flip-back,.experience.is-flipped .flip-front{position:relative;overflow:visible}}
+
+.award-evidence figcaption span{font:inherit;text-transform:none;letter-spacing:normal;color:inherit}
