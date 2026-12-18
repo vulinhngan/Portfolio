@@ -31,3 +31,12 @@ Open `index.html` in a browser after extracting the ZIP. For local testing, run 
 - Check the website with the latest written reflection: eight projects across seven course areas.
 
 Public Pages sites are public-facing. Use only the information you are comfortable sharing.
+
+## Profile photograph and experience evidence
+
+Use the same `assets/images/` and `assets/reports/` folders for portrait, club and career evidence.
+
+- Set `profile.src` in `assets/config.js` to the uploaded portrait path (for example, `assets/images/profile.jpg`).
+- Edit the `experience.club` and `experience.internship` entries to add images with factual captions or PDFs with descriptive link labels.
+- Use the `awards` entries for certificates and award photographs.
+- Upload individual image and PDF files, not a Word document containing them. Review group-work permissions, anonymise third-party personal details and keep employer records confidential.

@@ -9,6 +9,7 @@ nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
   menu.setAttribute('aria-expanded', 'false');
   nav.classList.remove('open');
 }));
+let revealObserver;
 document.querySelectorAll('.filter').forEach(button => {
   button.addEventListener('click', () => {
     document.querySelectorAll('.filter').forEach(btn => {
@@ -19,30 +20,53 @@ document.querySelectorAll('.filter').forEach(button => {
     const category = button.dataset.filter;
     document.querySelectorAll('.project').forEach(card => {
       card.hidden = category !== 'All' && category !== card.dataset.category;
+      if (!card.hidden) card.classList.add('revealed');
     });
   });
 });
-const cfg = window.PORTFOLIO_ASSETS || {projects:{},contact:{}};
-document.querySelectorAll('.extra-evidence').forEach(el => {
-  const data = cfg.projects?.[el.dataset.project] || {};
+const cfg = window.PORTFOLIO_ASSETS || {};
+const profile = document.querySelector('#profile-image');
+if (profile && cfg.profile?.src) {
+  profile.addEventListener('load', () => {
+    profile.hidden = false;
+    document.querySelector('#profile-placeholder').hidden = true;
+  });
+  profile.alt = cfg.profile.alt || 'Portrait of Vu Linh Ngan';
+  profile.src = cfg.profile.src;
+}
+function showEvidence(el, data, emptyMessage) {
   const images = data.images || [];
+  const documents = data.documents || [];
   images.forEach(item => {
     const figure = document.createElement('figure');
     const link = document.createElement('a');
     link.href = item.src; link.target = '_blank'; link.rel = 'noopener';
     const img = document.createElement('img');
-    img.src = item.src; img.alt = item.caption; img.loading = 'lazy';
+    img.src = item.src; img.alt = item.caption || 'Portfolio evidence'; img.loading = 'lazy';
     img.addEventListener('error', () => { img.remove(); link.textContent = 'Image unavailable — please check file path'; });
     const caption = document.createElement('figcaption');
-    caption.textContent = item.caption;
+    caption.textContent = item.caption || '';
     link.append(img); figure.append(link,caption); el.append(figure);
   });
-  if (data.report) {
-    const a = document.createElement('a'); a.href = data.report; a.className = 'evidence-link'; a.target = '_blank'; a.rel = 'noopener';
-    a.textContent = 'View full project report (PDF) ↗'; el.append(a);
-  } else if (!images.length && el.dataset.project !== 'scsc') {
-    const p = document.createElement('p'); p.className = 'evidence-pending'; p.textContent = 'Supporting evidence to be added.'; el.append(p);
+  function addDocument(src, label) {
+    const a = document.createElement('a');
+    a.href = src; a.className = 'evidence-link'; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = label + ' ↗'; el.append(a);
   }
+  if (data.report) addDocument(data.report, 'View full project report (PDF)');
+  documents.forEach(item => addDocument(item.src, item.label || 'View supporting document (PDF)'));
+  if (!images.length && !data.report && !documents.length && emptyMessage) {
+    const p = document.createElement('p'); p.className = 'evidence-pending'; p.textContent = emptyMessage; el.append(p);
+  }
+}
+document.querySelectorAll('.extra-evidence').forEach(el => {
+  showEvidence(el, cfg.projects?.[el.dataset.project] || {}, el.dataset.project === 'scsc' ? '' : 'Supporting evidence to be added.');
+});
+document.querySelectorAll('.experience-evidence').forEach(el => {
+  showEvidence(el, cfg.experience?.[el.dataset.experience] || {}, 'Supporting evidence to be added.');
+});
+document.querySelectorAll('.award-evidence').forEach(el => {
+  showEvidence(el, cfg.awards?.[el.dataset.award] || {}, '');
 });
 const contacts = document.getElementById('contact-links');
 const c = cfg.contact || {};
@@ -51,4 +75,21 @@ for (const [key, label] of [['email','Email'],['linkedin','LinkedIn'],['cv','Vie
   const a = document.createElement('a'); a.href = key === 'email' ? 'mailto:'+c[key] : c[key]; a.textContent = label;
   if(key !== 'email'){a.target = '_blank';a.rel='noopener';}
   contacts.append(a);
+}
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, {rootMargin:'0px 0px 35px 0px',threshold:0});
+  const items = document.querySelectorAll('.section-head,.about-grid,.education,.credential,.project,.experience,.skills,.cap,.awards article');
+  items.forEach(item => {
+    item.classList.add('reveal-item');
+    if (item.getBoundingClientRect().top < innerHeight) item.classList.add('revealed');
+    else revealObserver.observe(item);
+  });
+  document.documentElement.classList.add('reveal-ready');
 }
