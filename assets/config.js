@@ -65,24 +65,16 @@ window.PORTFOLIO_ASSETS = {
         }
       ],
       "report": "",
-      "documents": [
-        {
-          "src": "assets/reports/vn30-report-part-1.pdf",
-          "label": "Full team report, part 1 of 4 · pages 1–30 (PDF)"
-        },
-        {
-          "src": "assets/reports/vn30-report-part-2.pdf",
-          "label": "Full team report, part 2 of 4 · pages 31–60 (PDF)"
-        },
-        {
-          "src": "assets/reports/vn30-report-part-3.pdf",
-          "label": "Full team report, part 3 of 4 · pages 61–80 (PDF)"
-        },
-        {
-          "src": "assets/reports/vn30-report-part-4.pdf",
-          "label": "Full team report, part 4 of 4 · pages 81–96 (PDF)"
-        }
-      ]
+      "reportParts": {
+        "paths": [
+          "assets/reports/vn30-data-1.bin",
+          "assets/reports/vn30-data-2.bin",
+          "assets/reports/vn30-data-3.bin"
+        ],
+        "filename": "VN30-Portfolio-Management-Full-Report.pdf",
+        "bytes": 18751518,
+        "sha256": "a4f9275383716f98100a00e5a2e0f63c93dd1a8aae454ff036111874004e547f"
+      }
     },
     "pnj": {
       "images": [

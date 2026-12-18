@@ -54,8 +54,42 @@ function showEvidence(el, data, emptyMessage) {
     a.textContent = label + ' ↗'; el.append(a);
   }
   if (data.report) addDocument(data.report, 'View full project report (PDF)');
+  else if (data.reportParts?.paths?.length) {
+    const report = data.reportParts;
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'evidence-link single-report';
+    button.textContent = 'Download full team report (PDF) ↓';
+    const status = document.createElement('p');
+    status.className = 'report-status'; status.setAttribute('role', 'status');
+    el.append(button, status);
+    button.addEventListener('click', async () => {
+      button.disabled = true; status.textContent = 'Preparing the complete PDF…';
+      try {
+        const parts = await Promise.all(report.paths.map(async path => {
+          const res = await fetch(path);
+          if (!res.ok) throw new Error('Report unavailable');
+          return res.arrayBuffer();
+        }));
+        const pdf = new Blob(parts, {type:'application/pdf'});
+        if (pdf.size !== report.bytes) throw new Error('Report size mismatch');
+        if (window.crypto?.subtle && report.sha256) {
+          const digest = await crypto.subtle.digest('SHA-256', await pdf.arrayBuffer());
+          const hex = Array.from(new Uint8Array(digest), x => x.toString(16).padStart(2,'0')).join('');
+          if (hex !== report.sha256) throw new Error('Report integrity check failed');
+        }
+        const url = URL.createObjectURL(pdf);
+        const link = document.createElement('a');
+        link.href = url; link.download = report.filename;
+        document.body.append(link); link.click(); link.remove();
+        status.textContent = 'Your complete PDF is ready.';
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+      } catch (err) {
+        status.textContent = 'The report could not be downloaded. Please try again.';
+      } finally { button.disabled = false; }
+    });
+  }
   documents.forEach(item => addDocument(item.src, item.label || 'View supporting document (PDF)'));
-  if (!images.length && !data.report && !documents.length && emptyMessage) {
+  if (!images.length && !data.report && !data.reportParts && !documents.length && emptyMessage) {
     const p = document.createElement('p'); p.className = 'evidence-pending'; p.textContent = emptyMessage; el.append(p);
   }
 }
