@@ -123,7 +123,20 @@ window.PORTFOLIO_ASSETS = {
   },
   "experience": {
     "club": {
-      "images": [],
+      "images": [
+        {
+          "src": "assets/images/club-semester-budget.webp",
+          "caption": "Semester B 2024 budget plan — consolidated operational funds, internal event budgets, income and expenditure."
+        },
+        {
+          "src": "assets/images/club-reimbursement.webp",
+          "caption": "Semester A 2025 reimbursement plan — estimated versus actual expenditure, funding sources and reimbursement progress."
+        },
+        {
+          "src": "assets/images/club-event-budget.webp",
+          "caption": "Event-level budget: From Chaos to Crown (8 May 2025) — procurement, budget allocation and expenditure monitoring. Team member names withheld."
+        }
+      ],
       "documents": []
     },
     "internship": {

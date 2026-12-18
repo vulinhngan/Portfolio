@@ -183,3 +183,29 @@ footer{border-top:1px solid #52636b;padding:22px 0}
 }
 @media(max-width:360px){.home-facts{grid-template-columns:1fr;gap:8px;padding:12px 17px}.home-facts>div{border-right:0;padding:3px 0}.home-facts>div+div{border-top:1px solid #b8d3ed45;padding-top:8px}}
 @media print{.hero{background-image:none}.hero-art{backdrop-filter:none}}
+
+/* Refined typography and open photographic homepage. */
+@font-face{font-family:"DM Sans";src:url("assets/fonts/dm-sans-regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("assets/fonts/dm-sans-bold.woff") format("woff");font-weight:600 900;font-style:normal;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("assets/fonts/dm-sans-italic.woff") format("woff");font-weight:400;font-style:italic;font-display:swap}
+body{font-family:"DM Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.65}
+.hero{min-height: min(740px,calc(100svh - 52px));display:grid;align-items:center;padding-block:76px 84px;background-position:center,center 48%}
+.hero-grid{width:100%;grid-template-columns:minmax(0,610px) minmax(0,1fr);gap:0}
+.hero-copy{max-width:610px}
+.hero-desc{font-size:16px}
+.evidence-guide{font-size:13px;color:var(--muted);margin:7px 0 4px}
+.experience-evidence[data-experience="club"]{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:14px 0 18px}
+.experience-evidence[data-experience="club"] figure{padding:9px;background:var(--white);border:1px solid var(--line)}
+.experience-evidence[data-experience="club"] figure a{display:flex;align-items:center;justify-content:center;height:130px;background:#f1f3f3}
+.experience-evidence[data-experience="club"] img{height:100%;object-fit:contain;border:none}
+.experience-evidence[data-experience="club"] figcaption{font-size:13px;line-height:1.45;margin:10px 0 2px}
+.experience-evidence[data-experience="club"] figure a:hover{outline:2px solid var(--teal);outline-offset:2px}
+.event-references{border-top:1px solid var(--line);padding-top:12px}
+.event-references>p{font-size:13px;color:var(--muted);margin:4px 0 10px}
+.event-links{display:flex;flex-wrap:wrap;gap:8px}
+.event-links a{display:flex;gap:10px;align-items:center;font-size:13px;font-weight:700;color:var(--teal);background:var(--paper);padding:7px 12px;border:1px solid #cbd8d4;text-decoration:none}
+.event-links a:hover{background:#e2ebe5;text-decoration:underline}
+.internship-learning{display:grid;gap:16px}
+.internship-learning p{margin:6px 0 0;max-width:900px}
+@media(max-width:900px){.hero{min-height:600px;padding-block:64px}.hero-grid{grid-template-columns:minmax(0,560px) minmax(0,1fr)}.experience-evidence[data-experience="club"] figure a{height:105px}}
+@media(max-width:680px){.hero{min-height:0;padding-block:60px 72px;background-position:center,60% center}.hero-grid{grid-template-columns:1fr}.hero-copy{max-width:100%}.experience-evidence[data-experience="club"]{grid-template-columns:1fr;gap:10px}.experience-evidence[data-experience="club"] figure a{height:auto;max-height:190px}.experience-evidence[data-experience="club"] img{height:auto;max-height:190px}.event-links{gap:6px}.event-links a{flex:1 1 40%;justify-content:space-between}}
