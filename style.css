@@ -121,93 +121,11 @@ footer{border-top:1px solid #52636b;padding:22px 0}
 }
 @media print{.flip-inner{transform:none!important;display:block}.flip-face{transform:none!important;visibility:visible!important}.flip-toggle{display:none}.contact-form{display:none}}
 
-/* Editorial design: warm paper, ink and antique gold. */
-@font-face{font-family:Bodoni Editorial;src:url("assets/fonts/bodoni-moda.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
-:root{--navy:#191816;--ink:#201e19;--teal:#806336;--paper:#faf6ed;--ivory:#f0e8db;--muted:#665d52;--line:#d9cebd;--gold:#c5a473;--white:#fff}
-body{background:var(--paper)}
-.header{background:#faf6edf5;border-bottom:1px solid #d9cebd;backdrop-filter:blur(12px)}
-.nav-wrap{padding-block:17px}
-.header nav{gap:34px}
-.header nav a{font-size:12px;letter-spacing:.035em}
-.hero{background:radial-gradient(ellipse at 78% 45%,#fffaf0 0%,#f5ede0 55%,#eee3d2 100%);color:var(--ink);padding:23px 0 0;border-bottom:1px solid #c6b49b}
-.hero-grid{position:relative;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 48px;align-items:start}
-.hero-top{grid-column:1/-1;display:flex;align-items:center;gap:20px}
-.hero-top::after{content:"";height:1px;background:#b7a17c;flex:1}
-.hero-top .eyebrow{color:#514637;margin:0;letter-spacing:.18em;font-weight:650}
-.hero h1.hero-title{grid-column:1/-1;font-family:Bodoni Editorial,Didot,"Times New Roman",serif;font-size:clamp(65px,14vw,180px);font-weight:400;line-height:.89;letter-spacing:-.075em;text-align:center;margin:19px 0 17px;color:#171612;white-space:nowrap;z-index:1}
-.hero-copy{padding:28px 0 47px;align-self:center}
-.hero-name{font-family:Bodoni Editorial,Georgia,serif;font-size:clamp(31px,4.3vw,60px);line-height:1.03;letter-spacing:-.035em;color:#806336;margin:0 0 20px}
-.hero-statement{font-family:Georgia,serif;font-size:clamp(25px,2.4vw,34px);line-height:1.33;color:var(--ink);margin-bottom:20px}
-.hero-statement::after{content:"";display:block;width:42px;height:2px;margin:20px 0 0;background:#ab8956}
-.hero-desc{color:#594e42;max-width:380px;font-size:15px;line-height:1.65}
-.hero-actions{gap:19px;flex-wrap:wrap}
-.primary{background:#211f1a;color:#fff8ed;gap:18px;padding:12px 18px}
-.primary:hover{background:#715638;color:white}
-.hero-link{color:#2b2720;border-color:#b39b75}
-.hero-aside{position:relative;align-self:end;min-width:0;margin:0;display:flex;flex-direction:column;align-items:center}
-.hero-aside .profile-frame{width:100%;height:clamp(350px,35vw,485px);min-height:0;max-height:none;background:transparent;border:0;overflow:hidden;isolation:isolate;aspect-ratio:auto}
-.hero-aside .profile-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;mix-blend-mode:multiply;mask-image:linear-gradient(to bottom,#000 0%,#000 91%,transparent 100%)}
-.portrait-caption{font-family:Bodoni Editorial,Georgia,serif;font-style:italic;font-size:19px;line-height:1.2;color:#806336;margin:8px 0 18px;text-align:center}
-.section-head h2{font-family:Bodoni Editorial,Georgia,serif;letter-spacing:-.045em;line-height:1.08}
-.about-grid{display:block}
-.about-text{display:grid;grid-template-columns:1fr 1.3fr;gap:52px}
-.about-text .about-lead{font-family:Georgia,serif;font-size:22px;line-height:1.55;color:#443929;padding-right:15px}
-.about-detail p{margin-bottom:14px}
-.about-detail p:last-child{margin-bottom:0}
-.career-direction{padding-top:13px;border-top:1px solid var(--line)}
-.education{margin-top:32px}
-.credential{background:#f2eadb;padding:18px 22px;border:1px solid var(--line)}
-.projects-section{background:#191816;color:#f6efe3;border:none}
-.projects-section .section-head .eyebrow{color:#d7ba86}
-.projects-section .section-head>p:last-child{color:#d2c7b6}
-.projects-section .section-head h2{color:#fff8ed}
-.projects-section .filter{color:#e8dfcf;border-color:#776a53}
-.projects-section .filter:hover:not(.active){background:#3b342a}
-.projects-section .filter.active{background:#dfc598;border-color:#dfc598;color:#211c15}
-.project{background:#faf6ed;color:#211f1a;border:1px solid #bda98a}
-.grade{border-color:#cabb9e;background:#efe7d8;color:#6d542b}
-.project summary:hover,.experience .flip-toggle:hover,.cap .flip-toggle:hover{background:#f0e8db}
-.capabilities-section{background:#f1e9dd}
-.skills>div,.cap,.experience.flip-card{border-color:var(--line)}
-.skills>div{background:#faf6ed}
-.contact-section{background:#1b1916;color:#f7efe4}
-.contact-info>p,.form-note,.contact-details dt,.footer-inner p{color:#c8bdae}
-.contact-details>div,footer{border-color:#615747}
-.contact-form{background:#24211d;border-color:#796a54}
-.contact-form label,.contact-form legend,.contact-topics span{color:#ede5d8}
-.contact-form input:not([type=radio]),.contact-form textarea{background:#1b1916;border-color:#796a54;color:#fffaf1}
-.contact-form input::placeholder,.contact-form textarea::placeholder{color:#b5a798}
-.contact-topics span,.contact-actions a{border-color:#796a54;color:#e8dbc6}
-.contact-actions a:hover{background:#dfc598;color:#211c15}
-@media(max-width:900px){
-.hero-grid{gap:0 24px}
-.hero h1.hero-title{font-size:14.3vw}
-.hero-copy{padding-block:12px 28px}
-.hero-aside .profile-frame{height:360px}
-.about-text{gap:24px}
-.about-text .about-lead{font-size:20px;padding-right:0}
-.header nav{gap:20px}
-}
-@media(max-width:680px){
-.hero{padding-top:21px}
-.hero-grid{grid-template-columns:1fr;gap:0}
-.hero h1.hero-title{font-size:14.7vw;letter-spacing:-.065em;margin:16px 0 19px}
-.hero-copy{padding:8px 0 20px}
-.hero-name{font-size:40px;margin-bottom:12px}
-.hero-statement{font-size:27px;margin-bottom:13px}
-.hero-statement::after{margin-top:14px}
-.hero-desc{margin-bottom:12px}
-.hero-actions{margin-top:18px}
-.hero-aside .profile-frame{height:340px;width:100%;max-width:440px}
-.portrait-caption{margin-bottom:17px}
-.about-text{display:block}
-.about-text .about-lead{font-size:20px;margin-bottom:20px}
-.credential{padding:15px}
-.header nav{gap:14px}
-}
-@media(max-width:380px){.hero h1.hero-title{font-size:14.3vw}.hero-name{font-size:34px}.hero-aside .profile-frame{height:290px}}
-@media(prefers-reduced-motion:no-preference){.hero-title{animation:hero-arrival .8s ease both}}
+/* Retain the complete-report download and its status feedback. */
 .single-report{font:inherit;font-size:13px;font-weight:700;text-align:left;cursor:pointer;background:transparent}
 .single-report:disabled{opacity:.6;cursor:wait}
 .report-status{font-size:12px;color:var(--muted);margin:5px 0 0}
 .report-status:empty{display:none}
+
+.single-report{border:0;border-bottom:1px solid var(--teal);padding:0;align-self:start;color:var(--teal)}
+.about-text .career-direction{margin-bottom:0}
