@@ -1,4 +1,4 @@
-// Add original evidence here after uploading the corresponding files.
+// Portfolio evidence and contact details.
 window.PORTFOLIO_ASSETS = {
   "profile": {
     "src": "assets/images/profile.webp",
@@ -12,7 +12,7 @@ window.PORTFOLIO_ASSETS = {
   "projects": {
     "scsc": {
       "images": [],
-      "report": "assets/reports/scsc-report.pdf"
+      "report": "assets/reports/scsc-report.pdf?v=20261218-5"
     },
     "intelliauto": {
       "images": [
@@ -25,7 +25,7 @@ window.PORTFOLIO_ASSETS = {
           "caption": "Resource and cost implications of a more ambitious 60% target."
         }
       ],
-      "report": "assets/reports/intelliauto-report.pdf"
+      "report": "assets/reports/intelliauto-report.pdf?v=20261218-5"
     },
     "us-portfolio": {
       "images": [
@@ -38,7 +38,7 @@ window.PORTFOLIO_ASSETS = {
           "caption": "Modelled initial portfolio return after incorporating derivative hedges."
         }
       ],
-      "report": "assets/reports/us-portfolio-report.pdf"
+      "report": "assets/reports/us-portfolio-report.pdf?v=20261218-5"
     },
     "kido": {
       "images": [
@@ -51,7 +51,7 @@ window.PORTFOLIO_ASSETS = {
           "caption": "Weighted FCFE and P/S valuation and final recommendation."
         }
       ],
-      "report": "assets/reports/kido-report.pdf"
+      "report": "assets/reports/kido-report.pdf?v=20261218-5"
     },
     "vn30": {
       "images": [
@@ -67,13 +67,18 @@ window.PORTFOLIO_ASSETS = {
       "report": "",
       "reportParts": {
         "paths": [
-          "assets/reports/vn30-data-1.bin",
-          "assets/reports/vn30-data-2.bin",
-          "assets/reports/vn30-data-3.bin"
+          "assets/reports/vn30-data-1.bin?v=20261218-5",
+          "assets/reports/vn30-data-2.bin?v=20261218-5",
+          "assets/reports/vn30-data-3.bin?v=20261218-5",
+          "assets/reports/vn30-data-4.bin?v=20261218-5",
+          "assets/reports/vn30-data-5.bin?v=20261218-5",
+          "assets/reports/vn30-data-6.bin?v=20261218-5",
+          "assets/reports/vn30-data-7.bin?v=20261218-5",
+          "assets/reports/vn30-data-8.bin?v=20261218-5"
         ],
         "filename": "VN30-Portfolio-Management-Full-Report.pdf",
-        "bytes": 18751518,
-        "sha256": "a4f9275383716f98100a00e5a2e0f63c93dd1a8aae454ff036111874004e547f"
+        "bytes": 40672917,
+        "sha256": "e3fff581a2e65e81edf34de80d15d3f5da0d3dbeea9d8e05e3f5bd1f1ef93599"
       }
     },
     "pnj": {
@@ -87,7 +92,7 @@ window.PORTFOLIO_ASSETS = {
           "caption": "Projected cash flows and capital budgeting calculations."
         }
       ],
-      "report": "assets/reports/pnj-report.pdf"
+      "report": "assets/reports/pnj-report.pdf?v=20261218-5"
     },
     "coffee": {
       "images": [
@@ -100,11 +105,20 @@ window.PORTFOLIO_ASSETS = {
           "caption": "Twelve-month dynamic regression forecast with prediction intervals."
         }
       ],
-      "report": "assets/reports/coffee-report.pdf"
+      "report": "assets/reports/coffee-report.pdf?v=20261218-5"
     },
     "volkswagen": {
-      "images": [],
-      "report": ""
+      "images": [
+        {
+          "src": "assets/images/volkswagen-ros.webp",
+          "caption": "Pre-scandal return on sales (2005–2014), illustrating the contrast between reported financial performance and underlying risk."
+        },
+        {
+          "src": "assets/images/volkswagen-solutions.webp",
+          "caption": "Proposed governance restructuring and risk-adjusted capital budgeting, including limitations and unintended consequences."
+        }
+      ],
+      "report": "assets/reports/volkswagen-report.pdf?v=20261218-5"
     }
   },
   "experience": {
