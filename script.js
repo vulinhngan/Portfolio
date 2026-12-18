@@ -93,3 +93,30 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   });
   document.documentElement.classList.add('reveal-ready');
 }
+
+// Explicit controls make the evidence/development cards usable by keyboard and touch.
+document.querySelectorAll('.flip-card').forEach(card => {
+  const front = card.querySelector('.flip-front');
+  const back = card.querySelector('.flip-back');
+  const show = flipped => {
+    card.classList.toggle('is-flipped', flipped);
+    front.inert = flipped;
+    back.inert = !flipped;
+    front.setAttribute('aria-hidden', String(flipped));
+    back.setAttribute('aria-hidden', String(!flipped));
+    front.querySelector('.flip-toggle').setAttribute('aria-expanded', String(flipped));
+    back.querySelector('.flip-toggle').setAttribute('aria-expanded', String(flipped));
+    (flipped ? back : front).querySelector('.flip-toggle').focus({preventScroll:true});
+  };
+  front.querySelector('.flip-toggle').addEventListener('click', () => show(true));
+  back.querySelector('.flip-toggle').addEventListener('click', () => show(false));
+});
+const contactForm = document.getElementById('contact-form');
+contactForm?.addEventListener('submit', event => {
+  event.preventDefault();
+  if (!contactForm.reportValidity()) return;
+  const form = new FormData(contactForm);
+  const subject = `Portfolio enquiry — ${form.get('topic')}`;
+  const body = `Hello Ngan,\n\n${form.get('message')}\n\n${form.get('name')}\n${form.get('email')}`;
+  window.location.href = `mailto:${c.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+});
