@@ -131,8 +131,8 @@ window.PORTFOLIO_ASSETS = {
           "caption": "Academic credit-risk assessment of Apple using financial and business risk criteria."
         }
       ],
-      "report": "assets/reports/monetary-credit-report.pdf",
-      "reportLabel": "View / download redacted full report (PDF)"
+      "report": "assets/reports/monetary-credit-report.pdf?v=20261221-original",
+      "reportLabel": "View full project report (PDF)"
     },
     "bond-portfolio": {
       "images": [
@@ -149,8 +149,8 @@ window.PORTFOLIO_ASSETS = {
           "caption": "Scenario-based US Treasury yield curve forecast for December 2025."
         }
       ],
-      "report": "assets/reports/bond-portfolio-report.pdf",
-      "reportLabel": "View / download redacted full report (PDF)"
+      "report": "assets/reports/bond-portfolio-report.pdf?v=20261221-original",
+      "reportLabel": "View full project report (PDF)"
     },
     "eur-usd": {
       "images": [
@@ -163,8 +163,8 @@ window.PORTFOLIO_ASSETS = {
           "caption": "EUR/USD candlestick and moving-average analysis used in the hypothetical trading strategy."
         }
       ],
-      "report": "assets/reports/eur-usd-report.pdf",
-      "reportLabel": "View / download redacted full report (PDF)"
+      "report": "assets/reports/eur-usd-report.pdf?v=20261221-original",
+      "reportLabel": "View full project report (PDF)"
     }
   },
   "experience": {
@@ -271,7 +271,7 @@ window.PORTFOLIO_ASSETS = {
       "documents": [
         {
           "src": "https://vulinhngan.github.io/Portfolio/assets/certificates/rmit-student-club-recognition.pdf",
-          "label": "View certificate (PDF)"
+          "label": "View certificate"
         }
       ]
     },
@@ -286,7 +286,7 @@ window.PORTFOLIO_ASSETS = {
       "documents": [
         {
           "src": "https://vulinhngan.github.io/Portfolio/assets/images/certificate-member.png",
-          "label": "View certificate (image)"
+          "label": "View certificate"
         }
       ]
     },
