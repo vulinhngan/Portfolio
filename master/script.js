@@ -10,6 +10,8 @@ nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
   nav.classList.remove('open');
 }));
 let revealObserver;
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+let scheduleScrollUpdate = () => {};
 document.querySelectorAll('.filter').forEach(button => {
   button.addEventListener('click', () => {
     document.querySelectorAll('.filter').forEach(btn => {
@@ -18,10 +20,28 @@ document.querySelectorAll('.filter').forEach(button => {
       btn.setAttribute('aria-pressed', String(selected));
     });
     const category = button.dataset.filter;
-    document.querySelectorAll('.project').forEach(card => {
+    const cards = [...document.querySelectorAll('.project')];
+    const appearing = [];
+    cards.forEach(card => {
+      const wasHidden = card.hidden;
+      card.classList.remove('filter-enter');
       card.hidden = category !== 'All' && category !== card.dataset.category;
-      if (!card.hidden) card.classList.add('revealed');
+      if (!card.hidden && wasHidden) {
+        if (revealObserver && !card.classList.contains('revealed')) revealObserver.observe(card);
+        const top = card.getBoundingClientRect().top;
+        if (top < innerHeight + 90 && top > -card.offsetHeight) {
+          card.classList.add('revealed');
+          appearing.push(card);
+        }
+      }
     });
+    if (!motionPreference.matches) {
+      appearing.forEach((card, i) => {
+        card.style.setProperty('--filter-delay', Math.min(i, 3) * 55 + 'ms');
+        card.classList.add('filter-enter');
+      });
+    }
+    scheduleScrollUpdate();
   });
 });
 const cfg = window.PORTFOLIO_ASSETS || {};
@@ -133,7 +153,17 @@ for (const [key, label] of [['email','Email'],['linkedin','LinkedIn'],['cv','Vie
   if(key !== 'email'){a.target = '_blank';a.rel='noopener';}
   contacts.append(a);
 }
-if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+// Section entrances use a one-shot observer; content stays accessible without JS.
+const revealItems = [
+  ...document.querySelectorAll('.section-head,.about-grid > *,.education > *,.credential,.project,.project-note,.experience,.skills > div,.awards article,.contact-grid > *')
+];
+function configureReveal() {
+  revealObserver?.disconnect();
+  document.documentElement.classList.toggle('motion-enabled', !motionPreference.matches);
+  if (motionPreference.matches || !('IntersectionObserver' in window)) {
+    document.documentElement.classList.remove('reveal-ready');
+    return;
+  }
   revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -141,15 +171,61 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
         revealObserver.unobserve(entry.target);
       }
     });
-  }, {rootMargin:'0px 0px 35px 0px',threshold:0});
-  const items = document.querySelectorAll('.section-head,.about-grid,.education,.credential,.project,.experience,.skills,.cap,.awards article');
-  items.forEach(item => {
+  }, {rootMargin:'0px 0px 45px 0px', threshold:0});
+  revealItems.forEach(item => {
     item.classList.add('reveal-item');
-    if (item.getBoundingClientRect().top < innerHeight) item.classList.add('revealed');
-    else revealObserver.observe(item);
+    const group = item.parentElement;
+    const order = [...group.children].filter(child => revealItems.includes(child)).indexOf(item);
+    item.style.setProperty('--reveal-delay', Math.max(0, order % 3) * 65 + 'ms');
+    if (item.getBoundingClientRect().top < innerHeight && !item.hidden) item.classList.add('revealed');
+    if (!item.classList.contains('revealed')) revealObserver.observe(item);
   });
   document.documentElement.classList.add('reveal-ready');
 }
+configureReveal();
+motionPreference.addEventListener?.('change', configureReveal);
+
+// Reading progress, live navigation and subtle, bounded hero parallax.
+const pageHeader = document.querySelector('.header');
+const progressBar = document.querySelector('.reading-progress > span');
+const motionHero = document.querySelector('.hero');
+const chapterLinks = [...nav.querySelectorAll('a[href^="#"]')];
+const chapters = chapterLinks.map(link => ({link, section: document.querySelector(link.getAttribute('href'))})).filter(item => item.section);
+let scrollPending = false;
+let activeChapter = null;
+function updateScrollMotion() {
+  scrollPending = false;
+  const scrollTop = Math.max(0, window.scrollY);
+  const scrollable = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  const progress = Math.min(1, scrollTop / scrollable);
+  if (progressBar) progressBar.style.transform = 'scaleX(' + progress + ')';
+  pageHeader?.classList.toggle('is-scrolled', scrollTop > 12);
+  if (motionHero && !motionPreference.matches && scrollTop < motionHero.offsetHeight + 80) {
+    motionHero.style.setProperty('--hero-shift', Math.min(34, scrollTop * .085) + 'px');
+  }
+  let current = null;
+  const readingLine = (pageHeader?.offsetHeight || 60) + Math.min(130, innerHeight * .15);
+  chapters.forEach(chapter => {
+    if (chapter.section.getBoundingClientRect().top <= readingLine) current = chapter.link;
+  });
+  if (scrollable > 0 && progress > .985) current = chapters[chapters.length - 1]?.link || current;
+  if (current !== activeChapter) {
+    activeChapter?.removeAttribute('aria-current');
+    current?.setAttribute('aria-current','location');
+    activeChapter = current;
+  }
+}
+scheduleScrollUpdate = () => {
+  if (scrollPending) return;
+  scrollPending = true;
+  requestAnimationFrame(updateScrollMotion);
+};
+window.addEventListener('scroll', scheduleScrollUpdate, {passive:true});
+window.addEventListener('resize', scheduleScrollUpdate, {passive:true});
+document.addEventListener('toggle', scheduleScrollUpdate, true);
+motionPreference.addEventListener?.('change', scheduleScrollUpdate);
+if ('ResizeObserver' in window) new ResizeObserver(scheduleScrollUpdate).observe(document.body);
+scheduleScrollUpdate();
 
 // Explicit controls make the evidence/development cards usable by keyboard and touch.
 document.querySelectorAll('.flip-card').forEach(card => {
