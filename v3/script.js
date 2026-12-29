@@ -267,7 +267,8 @@ if('ResizeObserver' in window)new ResizeObserver(()=>jump(active+2,'instant')).o
 $$('.flip-card').forEach(card=>{
   const front=$('.flip-front',card),back=$('.flip-back',card);
   const first=$('.flip-toggle',front),last=$('.flip-toggle',back);
-  const flip=show=>{
+  const inner=$('.flip-inner',card);
+  const setFace=show=>{
     card.classList.toggle('is-flipped',show);
     front.inert=show;
     back.inert=!show;
@@ -276,9 +277,41 @@ $$('.flip-card').forEach(card=>{
     first.setAttribute('aria-expanded',String(show));
     last.setAttribute('aria-expanded',String(!show));
     (show?$('.back-top',back):first).focus({preventScroll:true});
-    if(card.getBoundingClientRect().top<header.offsetHeight || show)
-      card.scrollIntoView({block:'start',behavior:behavior()});
   };
+  // Turn the two faces in sequence so each side gets its natural height.
+  // The evidence gallery may be many screens taller than the front.
+  let turning=false;
+  async function flip(show){
+    if(turning)return;
+    const direction=show?1:-1;
+    const turnTo=angle=>'perspective(1900px) rotateY('+angle*direction+'deg) scale('+(angle ? .93 : 1)+')';
+    const scrollToCard=()=>card.scrollIntoView({block:'start',behavior:behavior()});
+    if(motion.matches||!inner.animate){
+      setFace(show);
+      scrollToCard();
+      return;
+    }
+    turning=true;
+    card.classList.add('turning');
+    if(show || card.getBoundingClientRect().top<header.offsetHeight)scrollToCard();
+    try {
+      await inner.animate([
+        {transform:turnTo(0),opacity:1},
+        {transform:turnTo(89),opacity:.45}
+      ],{duration:235,easing:'cubic-bezier(.48,.04,.89,.57)'}).finished;
+      setFace(show);
+      if(!show)scrollToCard();
+      await inner.animate([
+        {transform:turnTo(-89),opacity:.45},
+        {transform:turnTo(0),opacity:1}
+      ],{duration:370,easing:'cubic-bezier(.12,.64,.24,1)'}).finished;
+    }catch{
+      setFace(show);
+    }finally{
+      card.classList.remove('turning');
+      turning=false;
+    }
+  }
   const top=last.cloneNode(true);
   top.classList.add('back-top');
   back.prepend(top);
@@ -291,25 +324,38 @@ $$('.flip-card').forEach(card=>{
    into the reader so its original document controls keep their listeners. */
 const reader=$('#reader'), content=$('.reader-content');
 const projects=$$('.project'), filters=$$('.filter');
-let openCard=null;
+const forecast=$('.forecast');
+let openCard=null,returnTarget=null;
+const grid=$('.projects-grid');
 function filterBy(category){
   filters.forEach(b=>{
     b.classList.toggle('active',b.dataset.filter===category);
     b.setAttribute('aria-pressed',String(b.dataset.filter===category));
   });
+  const visible=[];
   projects.forEach(card=>{
-    const inGroup=category==='All'||category===card.dataset.category;
     card.classList.remove('filter-enter');
-    if(card.hidden&&inGroup)card.classList.add('filter-enter');
-    card.hidden=!inGroup;
-    if(inGroup)card.classList.remove('waiting');
+    card.hidden=category!=='All'&&category!==card.dataset.category;
+    if(!card.hidden) {
+      card.classList.remove('waiting');
+      visible.push(card);
+    }
   });
+  if(!motion.matches){
+    // Re-trigger the stagger even when a card stays in the new selection.
+    void grid.offsetWidth;
+    visible.forEach((card,i)=>{
+      card.style.setProperty('--filter-delay',Math.min(i,5)*65+'ms');
+      card.classList.add('filter-enter');
+    });
+  }
   update();
 }
-filters.forEach(button=>button.addEventListener('click',()=>filterBy(button.dataset.filter)));
-function showProject(card,write=true){
+filters.forEach(button=>button.addEventListener('click',()=>{if(button.getAttribute('aria-pressed')!=='true')filterBy(button.dataset.filter)}));
+function showProject(card,write=true,opener=$('summary',card)){
   if(!reader.showModal||reader.open)return;
-  if(card.hidden)filterBy('All');
+  if(card.hidden&&opener!==forecast)filterBy('All');
+  returnTarget=opener;
   openCard=card;
   $('#project-title').textContent=$('h3',card).textContent;
   content.replaceChildren($('.metrics',card).cloneNode(true),$('.project-body',card));
@@ -325,8 +371,9 @@ function closeProject(){
   $('details',card).append($('.project-body',content));
   content.replaceChildren();
   reader.close();
-  $('summary',card).focus({preventScroll:true});
-  if(location.hash==='#'+card.id)history.replaceState(null,'','#projects');
+  returnTarget.focus({preventScroll:true});
+  if(location.hash==='#'+card.id)history.replaceState(null,'',returnTarget===forecast?'#home':'#projects');
+  returnTarget=null;
 }
 projects.forEach(card=>{
   $('summary',card).setAttribute('aria-haspopup','dialog');
@@ -334,6 +381,11 @@ projects.forEach(card=>{
     if(!reader.showModal || e.target.closest('a,button,.project-body') || (!e.target.closest('summary') && getSelection()?.toString()))return;
     e.preventDefault();showProject(card);
   });
+});
+forecast.addEventListener('click',e=>{
+  if(!reader.showModal||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  showProject($(forecast.hash),true,forecast);
 });
 $('.close',reader).addEventListener('click',closeProject);
 reader.addEventListener('cancel',e=>{e.preventDefault();closeProject()});
@@ -352,6 +404,10 @@ function deepLink(){
   }
 }
 window.addEventListener('hashchange',deepLink);
+motion.addEventListener('change',()=>{
+  if(motion.matches)$$('.waiting').forEach(el=>el.classList.remove('waiting'));
+  update();
+});
 if(location.hash)requestAnimationFrame(deepLink);
 draw();
 
