@@ -324,8 +324,7 @@ $$('.flip-card').forEach(card=>{
    into the reader so its original document controls keep their listeners. */
 const reader=$('#reader'), content=$('.reader-content');
 const projects=$$('.project'), filters=$$('.filter');
-const forecast=$('.forecast');
-let openCard=null,returnTarget=null;
+let openCard=null;
 const grid=$('.projects-grid');
 function filterBy(category){
   filters.forEach(b=>{
@@ -352,10 +351,9 @@ function filterBy(category){
   update();
 }
 filters.forEach(button=>button.addEventListener('click',()=>{if(button.getAttribute('aria-pressed')!=='true')filterBy(button.dataset.filter)}));
-function showProject(card,write=true,opener=$('summary',card)){
+function showProject(card,write=true){
   if(!reader.showModal||reader.open)return;
-  if(card.hidden&&opener!==forecast)filterBy('All');
-  returnTarget=opener;
+  if(card.hidden)filterBy('All');
   openCard=card;
   $('#project-title').textContent=$('h3',card).textContent;
   content.replaceChildren($('.metrics',card).cloneNode(true),$('.project-body',card));
@@ -371,9 +369,8 @@ function closeProject(){
   $('details',card).append($('.project-body',content));
   content.replaceChildren();
   reader.close();
-  returnTarget.focus({preventScroll:true});
-  if(location.hash==='#'+card.id)history.replaceState(null,'',returnTarget===forecast?'#home':'#projects');
-  returnTarget=null;
+  $('summary',card).focus({preventScroll:true});
+  if(location.hash==='#'+card.id)history.replaceState(null,'','#projects');
 }
 projects.forEach(card=>{
   $('summary',card).setAttribute('aria-haspopup','dialog');
@@ -381,11 +378,6 @@ projects.forEach(card=>{
     if(!reader.showModal || e.target.closest('a,button,.project-body') || (!e.target.closest('summary') && getSelection()?.toString()))return;
     e.preventDefault();showProject(card);
   });
-});
-forecast.addEventListener('click',e=>{
-  if(!reader.showModal||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-  e.preventDefault();
-  showProject($(forecast.hash),true,forecast);
 });
 $('.close',reader).addEventListener('click',closeProject);
 reader.addEventListener('cancel',e=>{e.preventDefault();closeProject()});

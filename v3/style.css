@@ -80,44 +80,46 @@ h4,.eyebrow,.awards article>span,.project-head,.profile-details dt,.tagline,.eve
 .skyline{width:89%;aspect-ratio:1;bottom:-10%;right:2%;border-radius:50%;overflow:hidden;background:linear-gradient(130deg,#f7f6f2 6%,#dadfe4 65%,#ecebee);transform:translateY(var(--hero-shift,0px))}
 .skyline svg{opacity:.37}
 .gold-arc{width:45%;aspect-ratio:1;left:-1%;bottom:-10%;border-radius:50%;border:1px solid #c5a970;transform:translateY(calc(var(--hero-shift,0px) * .6))}
-.portrait{width:77.5%;height:auto;left:0;bottom:-1px;z-index:2;mask-image:linear-gradient(to right,transparent 0%,black 6%,black 91%,transparent 100%)}
-.forecast{pointer-events:auto;position:absolute;top:12.5%;right:0;width:43%;padding:6.2% 4.8% 5% 13.5%;border-radius:8cqw 0 0;
+.portrait{width:96%;height:auto;left:-16.5%;bottom:-1px;z-index:2}
+.forecast{top:13%;right:0;width:43%;padding:5.45% 4.4% 5% 12%;border-radius:8cqw 0 0;
   color:#fefcf8;background:linear-gradient(118deg,#071932,#0c2642);box-shadow:0 20px 35px #051a3110;
-  line-height:1.25;transition:translate .45s var(--ease),box-shadow .5s;font-size:clamp(10px,1.87cqw,15px);
   transform:translateY(calc(var(--hero-shift,0px) * .45))}
-.chart-name,.chart-years{display:flex;justify-content:space-between;align-items:center}
-.chart-name{letter-spacing:.012em;white-space:nowrap}
-.chart-name .icon{color:#e9cb8c;transition:transform .4s}
-.forecast strong{display:flex;gap:.15em;align-items:baseline;margin-top:.31em;white-space:nowrap;font:400 5.66cqw/1 var(--display);letter-spacing:-.04em;font-variant-numeric:lining-nums}
-.forecast small{font:400 max(9px,1.55cqw)/1 var(--sans);letter-spacing:.015em}
-.chart-note{display:block;color:#d3dbe5;margin-top:.32em;font-size:.93em}
-.growth{display:block;color:#f2d395;font-size:1.13em;margin:.95em 0 0}
-.growth span{font-size:.76em}
-.spark{display:block;width:100%;overflow:visible;margin:.1em 0 .18em}
+.forecast strong{display:block;font:400 7.6cqw/1 var(--display);letter-spacing:-.045em}
+.forecast figcaption span{display:block;color:#f5eddc;font-size:2.22cqw;line-height:1.35;margin-top:.47em}
+.spark{display:block;width:100%;overflow:visible;margin:2.65cqw 0 1.7cqw}
 .chart-tip{filter:drop-shadow(0 0 5px #ffcc69)}
-.chart-years{font-size:.78em;letter-spacing:.05em;color:#cdd5dc}
-.forecast:is(:hover,:focus-visible){translate:0 -5px;box-shadow:0 22px 40px #06203e23}
-.forecast:is(:hover,:focus-visible) .icon{transform:translate(2px,-2px)}
+.chart-key{display:flex;align-items:center;justify-content:space-between;color:#dbe2ee;font-size:1.78cqw;line-height:1.35}
+.chart-key span{display:flex;align-items:center;gap:.44em}
+.chart-key span:before{content:"";width:1.15em;border-top:.13em dashed #bacadd}
+.chart-key span+span:before{border-top-style:solid;border-color:#edcd92}
 @media(min-width:761px) and (max-width:1020px){
   .hero-art{width:65%;right:-6.5%;bottom:0}
   .hero-copy{width:54%}
+  .portrait{width:95%;left:-15%}
   .hero-stage .hero-desc{max-width:82%}
 }
 @media(max-width:760px){
   .hero .hero-stage{display:block;min-height:0}
   .hero-stage .hero-copy{width:100%;padding:32px 0 0}
-  .hero .hero-art{position:relative;inset:auto;width:min(110%,560px);max-height:none;margin:14px auto 0;left:50%;translate:-50% 0}
+  .hero .hero-art{position:relative;inset:auto;width:min(110%,560px);aspect-ratio:1.33;max-height:none;margin:14px auto 0;left:50%;translate:-50% 0}
   .hero-stage .hero-desc{max-width:min(44ch,100%)}
   .hero-stage .hero-actions{gap:22px}
-  .hero .forecast{width:43%;padding:5.2% 4.8% 4.2% 13.6%}
-  .forecast small{font-size:max(8px,1.7cqw)}
-  .forecast strong{font-size:5.88cqw}
+  .portrait{width:84%;left:0}
+  .forecast{width:41%;padding:4.3% 3.2% 3.6% 11.8%;top:8%;transform:none}
+  .forecast figcaption span{font-size:2.84cqw}
+  .chart-key{font-size:2.3cqw}
+  .chart-key span{gap:.29em}
+  .chart-key span:before{width:.7em}
+  .skyline{width:84%;bottom:-12%}
 }
-@media(max-width:410px){
-  .forecast .chart-name{font-size:2.55cqw}
-  .forecast .chart-note{font-size:2.42cqw}
-  .forecast .growth{font-size:2.88cqw;margin-top:.6em}
-  .forecast small{font-size:2.05cqw}
+@media(max-width:1020px){
+  .forecast{display:flex;flex-direction:column}
+  .chart-key{margin-top:2.55cqw}
+  .spark{order:1;margin:1.15cqw 0 0}
+}
+@media(min-width:761px) and (max-width:1020px){
+  .forecast figcaption span{font-size:2.6cqw}
+  .chart-key{font-size:2.04cqw}
 }
 
 /* About */
